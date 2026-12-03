@@ -1,0 +1,168 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[hmargin=1.8cm,vmargin=2cm,footskip=1cm]{geometry}
+\usepackage{titlesec,fancyhdr,lastpage,xcolor}
+\usepackage{fontawesome5,changepage,eso-pic,graphicx}
+\definecolor{linkgreen}{HTML}{38761D}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Woogyeol Jin's CV},pdfauthor={Woogyeol Jin}}
+
+\setlength{\parindent}{0pt}
+\setcounter{secnumdepth}{0}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\small\itshape\color{gray} Woogyeol Jin -- Page \thepage\ of \pageref*{LastPage}}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+\newenvironment{entry}
+  {\par\noindent\begin{minipage}{\linewidth}\raggedright}
+  {\end{minipage}\par\addvspace{8pt}}
+\newcommand{\datedentry}[2]{\textbf{#1}\hfill\textit{#2}\par}
+\newcommand{\paper}[3]{%
+  \begin{adjustwidth}{0.2cm}{0.2cm}
+    \begin{minipage}{\linewidth}
+      {\raggedright\textbf{#1}\par}
+      {\small #2}\\
+      #3
+    \end{minipage}\par
+    \vspace{0.30cm}
+  \end{adjustwidth}}
+\newcommand{\equal}{\textsuperscript{*}}
+\newcommand{\contact}[3]{\mbox{\href{#1}{\color{linkgreen}{\footnotesize #2}\hspace{0.13cm}#3}}}
+\newcommand{\personlink}[2]{\href{#1}{\textcolor{linkgreen}{#2\,\raisebox{.15ex}{\footnotesize\faExternalLink*}}}}
+
+\begin{document}
+
+\AddToShipoutPictureFG*{\AtPageUpperLeft{%
+  \put(\LenToUnit{\dimexpr\paperwidth-2.2cm\relax},\LenToUnit{-1cm}){%
+    \makebox[0pt][r]{\small\itshape\color{gray}Last updated in December 2026}}}}
+{\centering\linespread{1.5}\selectfont
+  {\fontsize{15pt}{15pt}\selectfont\bfseries Woogyeol Jin}\par
+  \vspace{0.3cm}
+  \contact{mailto:wlsdnruf2@kaist.ac.kr}{\faEnvelope[regular]}{Mail}\hspace{0.5cm}%
+  \contact{https://wls04.github.io/}{\faLink}{wls04.github.io}\hspace{0.5cm}%
+  \contact{https://www.linkedin.com/in/woogyeol-jin-906568324/}{\faLinkedinIn}{LinkedIn}\hspace{0.5cm}%
+  \contact{https://github.com/WLS04}{\faGithub}{GitHub}\par}
+
+\section{About}
+I am a graduate student at the Korea Advanced Institute of Science and Technology
+(\textbf{KAIST}), advised by Prof.~\personlink{https://sites.google.com/view/kiminlee/home}{\textbf{Kimin Lee}}.
+My research focuses on post-training for foundation models.
+
+\section{Education}
+\begin{entry}
+  \datedentry{Korea Advanced Institute of Science and Technology (KAIST)}{Mar~2026 -- Current}
+  Ph.D. Student in Artificial Intelligence
+\end{entry}
+
+\begin{entry}
+  \datedentry{Korea Advanced Institute of Science and Technology (KAIST)}{Mar.~2020 -- Feb.~2026}
+  B.S. in Computer Science / Electrical Engineering
+\end{entry}
+
+\section{Publications}
+{\small C: Conference, W: Workshop, P: Preprint, *: Equal contribution}\par
+
+\paper{\resizebox{\linewidth}{\height}{[P5] Human-Inspired Modular Reinforcement Learning of Movement and Posture for Musculoskeletal Control}}
+  {\mbox{Jeonghyeon Jang},
+   \mbox{\textbf{Woogyeol Jin}},
+   \mbox{Jaehyeok Doo},
+   \mbox{Kimin Lee}}
+  {Under Review}
+
+\paper{[P4] Hindsight Process Reward Modeling for Reinforcement Learning of Multi-turn LLM Agents}
+  {\mbox{\textbf{Woogyeol Jin}},
+   \mbox{Juyong Lee},
+   \mbox{Zhiyuan He},
+   \mbox{Yuqing Yang},
+   \mbox{Kimin Lee}}
+  {Under Review}
+
+\paper{[P3] Behavioral Couplings: From Formation to Behavioral Emergence in Language Models}
+  {\mbox{Dongyoon Hahm},
+   \mbox{\textbf{Woogyeol Jin}},
+   \mbox{Dennis Wei},
+   \mbox{Yi Zhou},
+   \mbox{Nathalie Baracaldo},
+   \mbox{Kimin Lee}}
+  {Under Review}
+
+\paper{[P2] TISD: On-Policy Self-Distillation with Trajectory Intervention}
+  {\mbox{Taeckyung Lee},
+   \mbox{Rinat Amankos},
+   \mbox{Jeonghye Kim},
+   \mbox{Hyungjun Yoon},
+   \mbox{\textbf{Woogyeol Jin}},
+   \mbox{Sungju Lee}}
+  {Under Review}
+
+\paper{[P1] Improving Proficiency and Efficiency of Android GUI Agents via Self-Generating Tool Actions}
+  {\mbox{Juyong Lee},
+   \mbox{\textbf{Woogyeol Jin}},
+   \mbox{Kimin Lee}}
+  {Under Review}
+
+\paper{[C4] Entropy-Aware On-Policy Distillation of Language Models}
+  {\mbox{\textbf{Woogyeol Jin}},
+   \mbox{Taywon Min},
+   \mbox{Yongjin Yang},
+   \mbox{Swanand Ravindra Kadhe},
+   \mbox{Yi Zhou},
+   \mbox{Dennis Wei},\\
+   \mbox{Nathalie Baracaldo},
+   \mbox{Kimin Lee}}
+  {International Conference on Machine Learning (ICML), 2026\par
+   ICLR Workshop on Scaling Post-training for LLMs, 2026}
+
+\paper{[C3] Learning Multi-View Spatial Reasoning from Cross-View Relations}
+  {\mbox{Suchae Jeong\equal{}},
+   \mbox{Jaehwi Song\equal{}},
+   \mbox{Haeone Lee},
+   \mbox{Hanna Kim},
+   \mbox{Jian Kim},
+   \mbox{Dongjun Lee},
+   \mbox{Dongkyu Shin},\\
+   \mbox{Changyeon Kim},
+   \mbox{Dongyoon Hahm},
+   \mbox{\textbf{Woogyeol Jin}},
+   \mbox{Juheon Choi},
+   \mbox{Kimin Lee}}
+  {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026}
+
+\paper{[C2] Unintended Misalignment from Agentic Fine-Tuning: Risks and Mitigation}
+  {\mbox{Dongyoon Hahm\equal{}},
+   \mbox{Taywon Min\equal{}},
+   \mbox{\textbf{Woogyeol Jin\equal{}}},
+   \mbox{Kimin Lee}}
+  {AAAI Conference on Artificial Intelligence (AAAI), 2026}
+
+\paper{[C1] Enhancing LLM Agent Safety via Causal Influence Prompting}
+  {\mbox{Dongyoon Hahm},
+   \mbox{\textbf{Woogyeol Jin}},
+   \mbox{Junesuk Choi},
+   \mbox{Sungsoo Ahn},
+   \mbox{Kimin Lee}}
+  {Findings of the Association for Computational Linguistics (ACL Findings), 2025}
+
+\section{Experiences}
+\begin{entry}
+  \textbf{Research Intern} at \textit{Microsoft Research} (\personlink{https://www.microsoft.com/en-us/research/people/yuqyang/}{Yuqing Yang})\hfill\textit{Apr.~2026 -- Oct.~2026}\par
+  \smallskip\hspace*{0.4cm}\(\circ\)\enspace Reinforcement Learning-based Post-Training for Multi-turn LLM Agents
+\end{entry}
+
+\begin{entry}
+  \textbf{Undergraduate Research Intern} at \textit{RISE Lab} (\personlink{https://sites.google.com/view/kiminlee/home}{Kimin Lee})\hfill\textit{Sep.~2024 -- Feb.~2026}\par
+  \smallskip\hspace*{0.4cm}\(\circ\)\enspace LLM Alignment and Safety
+\end{entry}
+
+\begin{entry}
+  \textbf{Undergraduate Research Intern} at \textit{CASYS Lab} (\personlink{https://sites.google.com/view/yjkwon/home}{Youngjin Kwon})\hfill\textit{Nov.~2023 -- Mar.~2024}\par
+  \smallskip\hspace*{0.4cm}\(\circ\)\enspace System for LLM Inference, Speculative Decoding
+\end{entry}
+
+\section{Academic Services}
+\textbf{Reviewer:} ICML 2026, ICLR 2027
+
+\end{document}

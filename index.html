@@ -1,182 +1,93 @@
 ---
 layout: default
 ---
-
-<!-- ========== About ========== -->
-<div class="docs-section" id="about">
-  <h4>About</h4>
+{% assign profile = site.data.main_info %}
+<header id="about" class="bio">
+  <h1>{{ profile.name }}</h1>
   <p>
     I am a graduate student at the Korea Advanced Institute of Science and Technology
-    (<a href="https://www.kaist.ac.kr/en/">KAIST</a>), advised by Prof. <a href="https://sites.google.com/view/kiminlee/">Kimin Lee</a>. My current research focuses on distillation and RL-based post-training for LLMs. Previously, I worked on the safety and alignment of LLM agents.
+    (<a href="https://www.kaist.ac.kr/en/"><strong>KAIST</strong></a>), advised by Prof. <a href="https://sites.google.com/view/kiminlee/"><strong>Kimin Lee</strong></a>.
+    My research focuses on post-training for foundation models.
   </p>
-</div>
+  <p class="contact">{{ profile.email }}</p>
+  <nav class="bio-links" aria-label="Profile links">
+    <a href="{{ profile.cv | relative_url }}">CV</a> /
+    <a href="{{ profile.google_scholar | escape }}">Google Scholar</a> /
+    <a href="{{ profile.github }}">GitHub</a> /
+    <a href="{{ profile.linkedin }}">LinkedIn</a> /
+    <a href="{{ profile.x }}">X</a>
+  </nav>
+</header>
 
-<!-- ========== PUBLICATIONS ========== -->
-<div class="docs-section" id="publications">
-  <h4>Publications</h4>
+<section id="publications" aria-label="Publications and blog posts">
+  <div class="content-tabs" role="tablist" aria-label="Writing">
+    <button type="button" role="tab" id="papers-tab" aria-controls="papers-panel" aria-selected="true">Publications</button>
+    <button type="button" role="tab" id="blog-tab" aria-controls="blog-panel" aria-selected="false" tabindex="-1">Blog posts</button>
+  </div>
 
-  <ul class="tab-nav">
-    <li>
-      <div class="button active" data-ref="#papers-selected">Selected</div>
-    </li>
-    <li><div class="button" data-ref="#papers-all">All</div></li>
-  </ul>
-
-  <div class="tab-content">
-    <div class="tab-pane active" id="papers-selected">
-      {% assign selected_papers = site.data.publications.papers | where:
-      "selected", "y" %} {% for paper in selected_papers %}
-      <div class="paper">
-        <p class="title"><b>{{ paper.title }}</b></p>
-        <p>{{ paper.authors }}</p>
-        <p class="venue"><i>{{ paper.venue }}</i></p>
-        {% if paper.venue2 %}
-        <p class="venue"><i>{{ paper.venue2 }}</i></p>
-        {% endif %}
-        <div class="paper-buttons">
-          {% if paper.paper_pdf %}
-          <a class="button" href="{{ paper.paper_pdf }}" target="_blank"
-            >Paper</a
-          >
-          {% endif %} {% if paper.arxiv %}
-          <a class="button" href="{{ paper.arxiv }}" target="_blank">Arxiv</a>
-          {% endif %} {% if paper.slides %}
-          <a class="button" href="{{ paper.slides }}" target="_blank">Slides</a>
-          {% endif %} {% if paper.website %}
-          <a class="button" href="{{ paper.website }}" target="_blank"
-            >Website</a
-          >
-          {% endif %} {% if paper.poster %}
-          <a class="button" href="{{ paper.poster }}" target="_blank">Poster</a>
-          {% endif %} {% if paper.video %}
-          <a class="button" href="{{ paper.video }}" target="_blank">Video</a>
-          {% endif %} {% if paper.code %}
-          <a class="button" href="{{ paper.code }}" target="_blank">Code</a>
-          {% endif %} {% if paper.data %}
-          <a class="button" href="{{ paper.data }}" target="_blank">Data</a>
-          {% endif %}
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-
-    <div class="tab-pane" id="papers-all">
+  <div role="tabpanel" id="papers-panel" aria-labelledby="papers-tab" tabindex="0">
+    <p class="panel-intro"><mark>Selected Publications</mark>. * denotes equal contribution.</p>
+    <div class="papers">
       {% for paper in site.data.publications.papers %}
-      <div class="paper">
-        <p class="title"><b>{{ paper.title }}</b></p>
-        <p>{{ paper.authors }}</p>
-        <p class="venue"><i>{{ paper.venue }}</i></p>
-        {% if paper.venue2 %}
-        <p class="venue"><i>{{ paper.venue2 }}</i></p>
-        {% endif %}
-        <div class="paper-buttons">
-          {% if paper.paper_pdf %}
-          <a
-            class="button"
-            href="{{ paper.paper_pdf | prepend: site.baseurl }}"
-            target="_blank"
-            >Paper</a
-          >
-          {% endif %} {% if paper.arxiv %}
-          <a
-            class="button"
-            href="{{ paper.arxiv | prepend: site.baseurl }}"
-            target="_blank"
-            >Arxiv</a
-          >
-          {% endif %} {% if paper.slides %}
-          <a
-            class="button"
-            href="{{ paper.slides | prepend: site.baseurl }}"
-            target="_blank"
-            >Slides</a
-          >
-          {% endif %} {% if paper.website %}
-          <a
-            class="button"
-            href="{{ paper.website | prepend: site.baseurl }}"
-            target="_blank"
-            >Website</a
-          >
-          {% endif %} {% if paper.poster %}
-          <a
-            class="button"
-            href="{{ paper.poster | prepend: site.baseurl }}"
-            target="_blank"
-            >Poster</a
-          >
-          {% endif %} {% if paper.video %}
-          <a class="button" href="{{ paper.video }}" target="_blank">Video</a>
-          {% endif %} {% if paper.code %}
-          <a class="button" href="{{ paper.code }}" target="_blank">Code</a>
-          {% endif %} {% if paper.data %}
-          <a class="button" href="{{ paper.data }}" target="_blank">Data</a>
-          {% endif %}
+      <article class="paper{% if paper.first_author %} highlighted{% endif %}">
+        <h3>{{ paper.title | escape }}</h3>
+        <div class="paper-authors">{{ paper.authors }}</div>
+        {% if paper.venue %}<div class="paper-venue">{{ paper.venue }}</div>{% endif %}
+        {% if paper.arxiv or paper.code %}
+        <div class="paper-links">
+          {% if paper.arxiv %}<a href="{{ paper.arxiv }}">arXiv</a>{% endif %}
+          {% if paper.arxiv and paper.code %} / {% endif %}
+          {% if paper.code %}<a href="{{ paper.code }}">code</a>{% endif %}
         </div>
-      </div>
+        {% endif %}
+      </article>
       {% endfor %}
     </div>
   </div>
-</div>
 
-<!-- ========== Education ========== -->
-<div class="docs-section" id="education">
-  <h4>Education</h4>
-  <div class="paper">
-    <p class="title">
-      <b
-        >Korea Advanced Institute of Science and Technology (KAIST)<b
-          style="float: right"
-          >Mar. 2026 - Current</b
-        ></b
-      >
-    </p>
-    <p>M.S. Student in Artificial Intelligence</p>
+  <div role="tabpanel" id="blog-panel" aria-labelledby="blog-tab" tabindex="0" hidden>
+    {% if site.posts.size > 0 %}
+    <ul class="blog-posts">
+      {% for post in site.posts %}
+      <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="panel-intro">No posts yet.</p>
+    {% endif %}
   </div>
-  <div class="paper">
-    <p class="title">
-      <b
-        >Korea Advanced Institute of Science and Technology (KAIST)<b
-          style="float: right"
-          >Mar. 2020 - Feb. 2026</b
-        ></b
-      >
-    </p>
-    <p>B.S. in Computer Science / Electrical Engineering</p>
-  </div>
-</div>
+</section>
+<script src="{{ '/assets/content-tabs.js' | relative_url }}" defer></script>
 
-<!-- ========== Experience ========== -->
-<div class="docs-section" id="experience">
-  <h4>Experience</h4>
-  <div class="paper">
-    <p class="title">
-      <b
-        >Research Intern<b style="float: right; text-align: right"
-          >Apr. 2026 - Oct. 2026<br />Shanghai, China</b
-        ></b
-      >
-    </p>
-    <a href="https://www.microsoft.com/en-us/research/group/msr-asia-shanghai/">Microsoft Research</a>
+<section id="education" class="history">
+  <h2>Education</h2>
+  <div class="entry">
+    <div><strong>Korea Advanced Institute of Science and Technology (KAIST)</strong><br>Ph.D. Student in Artificial Intelligence</div>
+    <div class="entry-meta">Mar. 2026 – Current</div>
   </div>
-  <div class="paper">
-    <p class="title">
-      <b
-        >Undergraduate Research Intern<b style="float: right; text-align: right"
-          >Sep. 2024 - Feb. 2026<br />Seoul, Korea</b
-        ></b
-      >
-    </p>
-    <a href="https://sites.google.com/view/kiminlee/">Rise Lab</a>
+  <div class="entry">
+    <div><strong>Korea Advanced Institute of Science and Technology (KAIST)</strong><br>B.S. in Computer Science / Electrical Engineering</div>
+    <div class="entry-meta">Mar. 2020 – Feb. 2026</div>
   </div>
-  <div class="paper">
-    <p class="title">
-      <b
-        >Undergraduate Research Intern<b style="float: right; text-align: right"
-          >Nov. 2023 - Mar. 2024<br />Daejeon, Korea</b
-        ></b
-      >
-    </p>
-    <a href="https://sites.google.com/view/yjkwon/home">Computer Architecture and Systems Lab</a>
+</section>
+
+<section id="experience" class="history">
+  <h2>Experience</h2>
+  <div class="entry">
+    <div><strong>Research Intern</strong><br><a href="https://www.microsoft.com/en-us/research/group/msr-asia-shanghai/">Microsoft Research</a></div>
+    <div class="entry-meta">Apr. 2026 – Oct. 2026<br>Shanghai, China</div>
   </div>
-</div>
+  <div class="entry">
+    <div><strong>Undergraduate Research Intern</strong><br><a href="https://sites.google.com/view/kiminlee/">Rise Lab</a></div>
+    <div class="entry-meta">Sep. 2024 – Feb. 2026<br>Seoul, Korea</div>
+  </div>
+  <div class="entry">
+    <div><strong>Undergraduate Research Intern</strong><br><a href="https://sites.google.com/view/yjkwon/home">Computer Architecture and Systems Lab</a></div>
+    <div class="entry-meta">Nov. 2023 – Mar. 2024<br>Daejeon, Korea</div>
+  </div>
+</section>
+
+<section id="academic-services" class="history">
+  <h2>Academic Services</h2>
+  <p class="entry"><span><strong>Reviewer:</strong> ICML 2026, ICLR 2027</span></p>
+</section>
